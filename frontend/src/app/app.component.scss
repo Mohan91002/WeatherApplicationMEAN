@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  position: relative;
+  min-height: 100dvh;
+}
+
+/* Ambient aurora glow — vibrant orbs drifting behind the map + board. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.aurora__orb--1 {
+  width: 46vmax;
+  height: 46vmax;
+  top: -14vmax;
+  left: -10vmax;
+  background: radial-gradient(circle, var(--cyan), transparent 62%);
+  animation: drift-1 26s var(--ease-in-out) infinite;
+}
+.aurora__orb--2 {
+  width: 42vmax;
+  height: 42vmax;
+  top: -8vmax;
+  right: -12vmax;
+  background: radial-gradient(circle, var(--violet), transparent 62%);
+  animation: drift-2 32s var(--ease-in-out) infinite;
+}
+.aurora__orb--3 {
+  width: 40vmax;
+  height: 40vmax;
+  bottom: -18vmax;
+  left: 28%;
+  opacity: 0.32;
+  background: radial-gradient(circle, var(--pink), transparent 62%);
+  animation: drift-3 38s var(--ease-in-out) infinite;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes drift-1 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(6vmax, 4vmax);
+  }
+}
+@keyframes drift-2 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-5vmax, 6vmax);
+  }
+}
+@keyframes drift-3 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(4vmax, -5vmax);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora__orb {
+    animation: none;
+  }
+}

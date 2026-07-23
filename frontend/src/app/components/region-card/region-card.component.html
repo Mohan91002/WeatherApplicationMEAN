@@ -1,0 +1,103 @@
+@let r = region();
+
+<article
+  class="stn"
+  [class.stn--pinned]="pinned()"
+  [class.stn--fav]="favorite()"
+  [style.--i]="index()"
+  (mouseenter)="onHover()"
+  (focusin)="onHover()"
+>
+  <header class="stn__head">
+    <span class="stn__id">{{ stationId() }}</span>
+    <span class="stn__coords">{{ coords() }}</span>
+    <button
+      type="button"
+      class="stn__fav"
+      [class.stn__fav--on]="favorite() || pinned()"
+      [disabled]="pinned()"
+      [title]="favTitle()"
+      [attr.aria-label]="favAria()"
+      (click)="onToggle()"
+    >
+      {{ pinned() ? '📌' : favorite() ? '★' : '☆' }}
+    </button>
+  </header>
+
+  <div class="stn__ident">
+    @if (flagFailed()) {
+      <span class="stn__flag">{{ r.flag }}</span>
+    } @else {
+      <img
+        class="stn__flag-img"
+        [src]="flagUrl()"
+        [alt]="r.country + ' flag'"
+        loading="lazy"
+        (error)="onFlagError()"
+      />
+    }
+    <div class="stn__names">
+      <p class="stn__country">{{ r.country }}</p>
+      <p class="stn__capital">{{ r.capital }}</p>
+    </div>
+  </div>
+
+  <div class="stn__meta">
+    <span class="stn__est" title="Year founded">{{ t('est') }} {{ established() }}</span>
+    <span class="stn__time">
+      <span class="stn__clock">◷ {{ localTime() }}</span>
+      <span class="stn__zone">{{ zone() }}</span>
+    </span>
+  </div>
+
+  <div class="stn__sky">
+    <span
+      class="stn__cover"
+      [style.--cover]="cover()"
+      [style.--cover-color]="tempColor()"
+      aria-hidden="true"
+    ></span>
+    <span class="stn__glyph">{{ hasReading() ? icon() : '·' }}</span>
+    <span class="stn__conditions">{{ r.summary }}</span>
+  </div>
+
+  <dl class="stn__readouts">
+    @if (r.officialLanguage) {
+      <div class="stn__row">
+        <dt>{{ t('lang') }}</dt>
+        <dd class="stn__lang">{{ r.officialLanguage }}</dd>
+      </div>
+    }
+    <div class="stn__row">
+      <dt>{{ t('temp') }}</dt>
+      <dd class="stn__temp" [style.color]="tempColor()">
+        @if (hasReading()) {
+          {{ r.temperatureC }}°C <span class="stn__temp-f">/ {{ r.temperatureF }}°F</span>
+        } @else {
+          <span class="stn__na">{{ t('noReport') }}</span>
+        }
+      </dd>
+    </div>
+    <div class="stn__row">
+      <dt>{{ t('air') }}</dt>
+      <dd class="stn__air">
+        <span class="stn__dot" [style.background]="aqiDot()"></span>
+        {{ t('aqi') }} {{ r.aqi >= 0 ? r.aqi : '—' }}
+        <span class="stn__air-label">{{ r.aqiCategory }}</span>
+      </dd>
+    </div>
+    @if (r.currencyCode) {
+      <div class="stn__row">
+        <dt>{{ t('fx') }}</dt>
+        <dd class="stn__fx" [title]="r.currencyCode + ' per 1 USD'">
+          <span class="stn__fx-code">{{ r.currencyCode }}</span>
+          @if (currencyAvailable()) {
+            $1 = {{ r.currencySymbol }}{{ rateText() }}
+          } @else {
+            <span class="stn__na">{{ t('rateUnavailable') }}</span>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+</article>

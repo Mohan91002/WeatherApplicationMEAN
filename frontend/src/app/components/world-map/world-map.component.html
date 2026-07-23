@@ -1,0 +1,36 @@
+<div class="world-map-host" aria-hidden="true">
+  <div class="map">
+    <div class="map__focus" [style.transform]="focusTransform()">
+      <svg
+        class="map__svg"
+        [attr.width]="mapWidth"
+        [attr.height]="mapHeight"
+        viewBox="0 0 360 180"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <!-- graticule -->
+        <g class="map__grid">
+          @for (lon of lonLines; track lon) {
+            <line [attr.x1]="lon" y1="0" [attr.x2]="lon" y2="180"></line>
+          }
+          @for (lat of latLines; track lat) {
+            <line x1="0" [attr.y1]="lat" x2="360" [attr.y2]="lat"></line>
+          }
+        </g>
+
+        <!-- land -->
+        <path class="map__land" [attr.d]="landPath"></path>
+
+        <!-- focused-location marker -->
+        @if (marker(); as m) {
+          <g class="map__marker" [attr.transform]="'translate(' + m.x + ' ' + m.y + ')'">
+            <circle class="map__marker-halo" r="9"></circle>
+            <circle class="map__marker-ring" r="4.5"></circle>
+            <circle class="map__marker-dot" r="1.8"></circle>
+          </g>
+        }
+      </svg>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------------
+# Node / build artifacts  (backend/ and frontend/.gitignore also cover these)
+# ---------------------------------------------------------------------------
+**/node_modules/
+**/dist/
+**/out-tsc/
+**/coverage/
+**/.angular/cache/
+npm-debug.log*
+yarn-error.log*
+
+# ---------------------------------------------------------------------------
+# Secrets — the backend .env may hold a real MONGODB_URI (backend/.gitignore
+# also covers this).
+# ---------------------------------------------------------------------------
+backend/.env
+backend/.env.local
+
+# ---------------------------------------------------------------------------
+# Editor / OS
+# ---------------------------------------------------------------------------
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local Claude Code / editor config (not part of the app)
+.claude/

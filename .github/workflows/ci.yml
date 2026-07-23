@@ -1,0 +1,24 @@
+name: CI
+
+# npm workspaces: one install at the root creates the shared node_modules,
+# then we run the backend tests, frontend tests and the frontend build.
+# No deploys — this repo is currently local-first.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Test & build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run test:api
+      - run: npm run test:web
+      - run: npm run build:web
