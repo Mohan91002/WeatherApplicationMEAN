@@ -1,0 +1,101 @@
+/* ============================================================================
+   World Weather — global design tokens + base styles.
+   Vibrant "ethereal glass / aurora" system: deep space navy, glass surfaces,
+   an electric cyan → violet → pink accent, and a meteorological instrument
+   feel (mono readouts). Fonts: Space Grotesk (display), Plus Jakarta Sans
+   (body), JetBrains Mono (data). Loaded in index.html.
+   ========================================================================== */
+
+:root {
+  /* surfaces */
+  --bg-0: #05060f;
+  --bg-1: #0a0e20;
+
+  /* ink */
+  --ink: #eef2ff;
+  --muted: #98a3c9;
+  --faint: #616d95;
+  --hairline: rgba(255, 255, 255, 0.09);
+
+  /* vibrant accents */
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --pink: #f472b6;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --grad-accent: linear-gradient(120deg, #22d3ee, #8b5cf6 52%, #f472b6);
+
+  /* shape + motion */
+  --radius-lg: 1.1rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  background:
+    radial-gradient(1200px 800px at 15% -10%, #131a3f 0%, transparent 55%),
+    radial-gradient(1000px 700px at 100% 0%, #1a1140 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0) 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--violet) 55%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+/* slim, on-theme scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--violet) 40%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--cyan) 45%, transparent);
+  background-clip: padding-box;
+}

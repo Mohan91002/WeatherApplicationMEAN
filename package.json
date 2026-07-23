@@ -1,0 +1,23 @@
+{
+  "name": "world-weather",
+  "version": "2.0.0",
+  "private": true,
+  "description": "World Weather — a MEAN-stack live weather dashboard (MongoDB, Express, Angular, Node). npm workspaces share a single root node_modules across backend and frontend.",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "dev:api": "npm run dev --workspace backend",
+    "start:api": "npm start --workspace backend",
+    "start:web": "npm start --workspace frontend",
+    "build:web": "npm run build --workspace frontend",
+    "seed": "npm run seed --workspace backend",
+    "test": "npm test --workspace backend && npm test --workspace frontend",
+    "test:api": "npm test --workspace backend",
+    "test:web": "npm test --workspace frontend"
+  }
+}

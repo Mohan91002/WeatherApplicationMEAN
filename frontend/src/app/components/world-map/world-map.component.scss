@@ -1,0 +1,85 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.world-map-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.map__focus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  /* Slow, heavy easing so the pan/zoom feels cinematic, not twitchy. */
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.map__svg {
+  display: block;
+  opacity: 0.55;
+}
+
+.map__grid line {
+  stroke: color-mix(in oklab, var(--cyan) 40%, transparent);
+  stroke-width: 0.15;
+  opacity: 0.25;
+}
+
+.map__land {
+  fill: color-mix(in oklab, var(--violet) 22%, transparent);
+  stroke: color-mix(in oklab, var(--cyan) 70%, white 10%);
+  stroke-width: 0.28;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px color-mix(in oklab, var(--cyan) 45%, transparent));
+}
+
+.map__marker-halo {
+  fill: color-mix(in oklab, var(--pink) 55%, transparent);
+  opacity: 0.5;
+  transform-origin: center;
+  animation: marker-pulse 2.4s var(--ease-out) infinite;
+}
+.map__marker-ring {
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 1;
+}
+.map__marker-dot {
+  fill: #fff;
+}
+
+@keyframes marker-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map__focus {
+    transition: none;
+  }
+  .map__marker-halo {
+    animation: none;
+  }
+}
