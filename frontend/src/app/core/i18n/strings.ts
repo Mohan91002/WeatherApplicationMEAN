@@ -8,7 +8,6 @@ type Dict = Readonly<Record<string, string>>;
 
 const EN: Dict = {
   live: 'LIVE',
-  stationsReporting: '{n} stations reporting',
   boardTitle: 'World Weather',
   tagline: 'Every capital on Earth, reporting live',
   warmest: 'WARMEST',
@@ -21,7 +20,7 @@ const EN: Dict = {
   aqi: 'AQI',
   year: 'Year',
   find: 'FIND',
-  searchPlaceholder: 'Search country or capital…',
+  searchPlaceholder: 'Search Country',
   loading: 'acquiring live weather & air quality…',
   loadError: 'Unable to load live weather. Is the API running on port 5135?',
   allPlotted: 'all {n} stations plotted',
