@@ -162,6 +162,9 @@
   align-items: baseline;
 }
 .stn__clock {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
 
