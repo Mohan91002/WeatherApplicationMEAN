@@ -132,9 +132,35 @@ there's no CORS to configure in dev. Open <http://localhost:4200>. Both servers
 must be running; if the API is down the UI shows a friendly error.
 
 ### Optional: local MongoDB
-Point the API at any MongoDB by setting `MONGODB_URI` in `backend/.env`. The
-country collection is seeded automatically on first connect (or run
-`npm run seed` from the repo root to force a refresh).
+The API runs with **no database** (bundled in-memory seed), but you can point it
+at a real MongoDB for persistence. It reads `MONGODB_URI` from `backend/.env` and
+defaults to `mongodb://127.0.0.1:27017/weather`, so a **local instance needs no
+config** — just have MongoDB running. The country collection is seeded
+automatically on first connect (or run `npm run seed` from the repo root to force
+a refresh).
+
+**Install a local MongoDB toolchain:**
+
+```bash
+# Windows (winget) — tested with the versions below
+winget install --id MongoDB.Server -e         # Community Server 8.3.x → auto-start Windows service on :27017
+winget install --id MongoDB.Shell -e          # mongosh 2.9.x — the MongoDB shell (optional)
+winget install --id MongoDB.Compass.Full -e   # Compass 1.49.x — the MongoDB GUI (optional)
+
+# macOS (Homebrew)
+brew tap mongodb/brew && brew install mongodb-community
+
+# Any OS (Docker)
+docker run -d -p 27017:27017 --name mongo mongo:8
+```
+
+The Windows Community Server installs as an **auto-start service**, so the API
+connects on the default URI with no further setup. Inspect the data with the
+shell or the GUI using the same connection string:
+
+```bash
+mongosh "mongodb://127.0.0.1:27017/weather"   # e.g. db.countries.countDocuments()  →  253
+```
 
 ### Run the tests
 ```bash
